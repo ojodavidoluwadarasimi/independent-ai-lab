@@ -1,0 +1,12 @@
+# Local convenience only. Run from the repository root:
+#   docker compose -f infrastructure/docker/docker-compose.yml up --build
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api
+    environment:
+      AIL_CORS_ORIGINS: "http://localhost:5173"
+      AIL_CHAT_PROVIDER: demo
+    ports:
+      - "8000:8000"
