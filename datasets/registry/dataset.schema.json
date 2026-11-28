@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dataset registry entry",
+  "type": "object",
+  "required": ["id", "name", "source", "licence", "collection_date", "language", "filtering_status", "provenance"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "source": { "type": "string", "description": "Where the data came from (URL, archive, author)" },
+    "licence": { "type": "string", "description": "SPDX id or the exact licence name" },
+    "collection_date": { "type": "string", "format": "date" },
+    "language": { "type": "string", "description": "BCP 47 tag, for example en or yo" },
+    "filtering_status": { "enum": ["unfiltered", "filtered", "deduplicated", "reviewed"] },
+    "provenance": { "type": "string", "description": "How it was obtained and by whom, in plain words" },
+    "contains_personal_data": { "type": "boolean" },
+    "notes": { "type": "string" }
+  }
+}

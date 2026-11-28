@@ -1,0 +1,12 @@
+{
+  "id": "example-do-not-use",
+  "name": "EXAMPLE ENTRY. Not a real dataset",
+  "source": "none",
+  "licence": "n/a",
+  "collection_date": "2026-01-01",
+  "language": "en",
+  "filtering_status": "unfiltered",
+  "provenance": "This file only shows the shape of an entry.",
+  "contains_personal_data": false,
+  "notes": "Delete or replace when you register a real dataset."
+}
