@@ -1,0 +1,8 @@
+{
+  "name": "smoke-cpu",
+  "seed": 1337,
+  "data": { "kind": "synthetic", "num_sequences": 64, "sequence_length": 32 },
+  "model": { "vocab_size": 259, "context_length": 32, "d_model": 32, "n_layers": 2, "n_heads": 2 },
+  "train": { "steps": 60, "batch_size": 16, "learning_rate": 0.003, "weight_decay": 0.0, "log_every": 10 },
+  "checkpoint": { "save": false, "path": "training/checkpoints/smoke.pt" }
+}
