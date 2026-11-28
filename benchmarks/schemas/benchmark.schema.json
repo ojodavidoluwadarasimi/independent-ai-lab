@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Benchmark definition",
+  "type": "object",
+  "required": ["id", "name", "task", "metric", "dataset_id", "split"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "task": { "type": "string", "description": "for example next-token loss, multiple choice, math word problems" },
+    "metric": { "type": "string" },
+    "dataset_id": { "type": "string", "description": "id from datasets/registry" },
+    "split": { "type": "string", "description": "must be held out from training" },
+    "higher_is_better": { "type": "boolean" }
+  }
+}
