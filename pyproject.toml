@@ -1,0 +1,26 @@
+[project]
+name = "independent-ai-lab"
+version = "0.1.0"
+description = "An independent, honest AI research platform: web, gateway, model research and tooling."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.5",
+  "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.1"]
+dev = ["pytest>=8", "httpx>=0.26", "ruff>=0.4"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "services/api-gateway"]
+testpaths = ["services/api-gateway/tests", "core", "training", "benchmarks", "tests"]
+python_files = ["test_*.py"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

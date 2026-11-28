@@ -1,0 +1,16 @@
+{
+  "name": "independent-ai-lab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Root scripts for the Independent AI Lab monorepo",
+  "scripts": {
+    "web:install": "npm --prefix apps/platform-web install",
+    "web:dev": "npm --prefix apps/platform-web run dev",
+    "web:check": "npm --prefix apps/platform-web run typecheck && npm --prefix apps/platform-web run lint && npm --prefix apps/platform-web run test",
+    "web:build": "npm --prefix apps/platform-web run build",
+    "api:dev": "python -m uvicorn app.main:app --reload --app-dir services/api-gateway --port 8000",
+    "test:py": "python -m pytest",
+    "smoke:model": "python -m training.pretraining.train --config training/configs/smoke.json",
+    "check": "npm run web:check && npm run test:py"
+  }
+}
