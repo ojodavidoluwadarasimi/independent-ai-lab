@@ -10,7 +10,7 @@ class StoredMessage(BaseModel):
     role: Literal["user", "assistant", "system"]
     content: str
     provider_id: str | None = None
-    provider_kind: Literal["demo", "in_house_model"] | None = None
+    provider_kind: Literal["demo", "in_house_model", "external_llm"] | None = None
     is_trained_model: bool | None = None
     created_at: str
 
