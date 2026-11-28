@@ -18,6 +18,7 @@ class Settings:
     max_message_chars: int = 4000
     max_messages: int = 40
     admin_token: str = ""
+    database_url: str = ""
     database_path: str = "services/api-gateway/data/ail.sqlite3"
 
 
@@ -30,5 +31,6 @@ def load_settings() -> Settings:
         chat_provider=os.getenv("AIL_CHAT_PROVIDER", "demo").strip().lower(),
         inference_url=os.getenv("AIL_INFERENCE_URL", "").strip(),
         admin_token=os.getenv("AIL_ADMIN_TOKEN", "").strip(),
+        database_url=os.getenv("AIL_DATABASE_URL", "").strip(),
         database_path=os.getenv("AIL_DATABASE_PATH", "services/api-gateway/data/ail.sqlite3"),
     )
