@@ -1,0 +1,14 @@
+{
+  "_note": "Example only. Replace the placeholders with approved facts. Do not add private information.",
+  "assistant": { "id": "david-ai", "display_name": "David AI" },
+  "owner": { "name": "YOUR NAME", "role": "YOUR ROLE", "portfolio_url": "https://example.com" },
+  "approved_knowledge": [
+    { "topic": "projects", "text": "Describe one real project in one or two sentences." },
+    { "topic": "services", "text": "List the services you genuinely offer." },
+    { "topic": "contact", "text": "The contact route you want visitors to use." }
+  ],
+  "navigation": [
+    { "label": "Projects", "target": "https://example.com/#projects" },
+    { "label": "Contact", "target": "https://example.com/#contact" }
+  ]
+}
