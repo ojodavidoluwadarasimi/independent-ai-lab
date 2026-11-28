@@ -17,7 +17,7 @@ class ProviderInfo(BaseModel):
     """Tells the UI exactly what produced the reply, so a demo is never mistaken for a trained model."""
 
     id: str
-    kind: Literal["demo", "in_house_model"]
+    kind: Literal["demo", "in_house_model", "external_llm"]
     is_trained_model: bool
     note: str
 
