@@ -6,10 +6,21 @@
     <meta name="description" content="Independent AI Lab: an honest, step by step AI research platform." />
     <meta name="theme-color" content="#0a0d0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>html{background:#0a0d0c}</style>
     <title>Independent AI Lab</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="margin:0;padding:32px 24px;color:#8a948f;font:16px system-ui,sans-serif">Loading Independent AI Lab…</p></div>
+    <script>
+      // If an old cached page points at files that no longer exist, reload once to pick up the new version.
+      window.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "SCRIPT" && !sessionStorage.getItem("ail-reloaded")) {
+          sessionStorage.setItem("ail-reloaded", "1");
+          location.reload();
+        }
+      }, true);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
