@@ -29,6 +29,13 @@ def best_match(question: str, entries: list[KnowledgeEntry]) -> tuple[KnowledgeE
     return best, score
 
 
+def ranked_matches(question: str, entries: list[KnowledgeEntry], limit: int = 2) -> list[tuple[KnowledgeEntry, int]]:
+    """Entries ordered by word overlap, best first. Only entries that share at least one word are returned."""
+    q = tokens(question)
+    scored = [(e, 2 * len(q & tokens(e.title + " " + e.topic)) + len(q & tokens(e.content))) for e in entries]
+    return sorted([x for x in scored if x[1] > 0], key=lambda x: -x[1])[:limit]
+
+
 class KnowledgeRepository:
     def __init__(self, conn: sqlite3.Connection) -> None:
         self.conn = conn
