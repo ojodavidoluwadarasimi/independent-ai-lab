@@ -13,7 +13,12 @@ from app.services.knowledge import KnowledgeRepository
 
 
 @lru_cache(maxsize=4)
-def _conn(path: str):
+def _conn(path: str, url: str = ""):
+    """Postgres when AIL_DATABASE_URL is set (for example a Supabase connection string), otherwise SQLite."""
+    if url:
+        from app.core.pg import connect_pg
+
+        return connect_pg(url)
     return db.connect(path)
 
 
@@ -24,11 +29,11 @@ def _settings() -> Settings:
 
 
 def get_repo(settings: Settings = Depends(_settings)) -> SqliteConversationRepository:
-    return SqliteConversationRepository(_conn(settings.database_path))
+    return SqliteConversationRepository(_conn(settings.database_path, settings.database_url))
 
 
 def get_knowledge(settings: Settings = Depends(_settings)) -> KnowledgeRepository:
-    return KnowledgeRepository(_conn(settings.database_path))
+    return KnowledgeRepository(_conn(settings.database_path, settings.database_url))
 
 
 def require_admin(authorization: str | None = Header(default=None), settings: Settings = Depends(_settings)) -> None:
