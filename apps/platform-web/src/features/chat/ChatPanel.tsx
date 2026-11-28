@@ -21,7 +21,7 @@ export function ChatPanel() {
   const [lastFailed, setLastFailed] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<"clear" | "delete" | null>(null);
   const [copied, setCopied] = useState<number | null>(null);
-  const [trained, setTrained] = useState<boolean | null>(null);
+  const [kind, setKind] = useState<string | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
   const open = useCallback(async (id: string) => {
@@ -32,7 +32,7 @@ export function ChatPanel() {
       const d = await api.conversation(id);
       setMessages(d.messages);
       const last = [...d.messages].reverse().find((m) => m.role === "assistant");
-      setTrained(last ? Boolean(last.is_trained_model) : null);
+      setKind(last?.provider_kind ?? null);
     } catch (e) {
       setError(msg(e, "Could not load that conversation."));
     }
@@ -71,7 +71,7 @@ export function ChatPanel() {
       setList((l) => [c, ...l]);
       setActiveId(c.id);
       setMessages([]);
-      setTrained(null);
+      setKind(null);
     } catch (e) { setError(msg(e, "Could not start a conversation.")); }
   }
 
@@ -93,7 +93,7 @@ export function ChatPanel() {
       }
       const res = await api.sendMessage(id, clean);
       setMessages((m) => [...m, res.user_message, res.assistant_message]);
-      setTrained(res.provider.is_trained_model);
+      setKind(res.provider.kind);
       setList((l) => [res.conversation, ...l.filter((c) => c.id !== res.conversation.id)]);
     } catch (e) {
       setError(msg(e, "The message could not be sent."));
@@ -147,7 +147,7 @@ export function ChatPanel() {
         <div className="chat-top">
           <div>
             <strong>David AI</strong>{" "}
-            {trained ? <Badge kind="available">in house model</Badge> : <Badge kind="demo">demo provider</Badge>}
+            {kind === "in_house_model" ? <Badge kind="available">in house model</Badge> : kind === "external_llm" ? <Badge kind="prototype">AI model (external)</Badge> : <Badge kind="demo">demo provider</Badge>}
           </div>
           {activeId && (
             <div className="row">
@@ -161,7 +161,7 @@ export function ChatPanel() {
           {empty && !error && (
             <div className="stack" style={{ margin: "auto", textAlign: "center", maxWidth: 440 }}>
               <h3>Ask David AI</h3>
-              <p>This is the portfolio assistant. Right now it is a keyword <strong>demo</strong>, not a trained model, and it never calls an outside AI service.</p>
+              <p>This is the portfolio assistant. It answers from the notes David has published. Each reply is labelled with what produced it.</p>
               <div className="row" style={{ justifyContent: "center" }}>
                 {STARTERS.map((s) => <Button key={s} small onClick={() => void send(s)}>{s}</Button>)}
               </div>
@@ -172,7 +172,7 @@ export function ChatPanel() {
               <div className={`bubble ${m.role === "user" ? "user" : "assistant"}`}>{m.content}</div>
               {m.role === "assistant" && (
                 <div className="bubble-meta">
-                  <span>{m.is_trained_model ? "trained model" : "demo reply"}</span>
+                  <span>{m.provider_kind === "in_house_model" ? "trained model" : m.provider_kind === "external_llm" ? "AI model reply" : "demo reply"}</span>
                   <button type="button" aria-label="Copy response" onClick={async () => { await navigator.clipboard?.writeText(m.content).catch(() => undefined); setCopied(m.id); setTimeout(() => setCopied(null), 1400); }}>
                     <Copy size={13} aria-hidden /> {copied === m.id ? "Copied" : "Copy"}
                   </button>
