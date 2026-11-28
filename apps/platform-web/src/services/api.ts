@@ -2,10 +2,10 @@ export type Status = "planned" | "prototype" | "available";
 export interface ModelEntry { id: string; name: string; status: Status; description: string; parameters?: string | null; notes?: string | null }
 export interface ExperimentEntry { id: string; title: string; status: Status; question: string; result?: string | null }
 export interface ChatMessage { role: "user" | "assistant" | "system"; content: string }
-export interface ProviderInfo { id: string; kind: "demo" | "in_house_model"; is_trained_model: boolean; note: string }
+export interface ProviderInfo { id: string; kind: "demo" | "in_house_model" | "external_llm"; is_trained_model: boolean; note: string }
 export interface ChatResponse { message: ChatMessage; provider: ProviderInfo }
 
-export interface StoredMessage { id: number; role: "user" | "assistant" | "system"; content: string; provider_id?: string | null; provider_kind?: "demo" | "in_house_model" | null; is_trained_model?: boolean | null; created_at: string }
+export interface StoredMessage { id: number; role: "user" | "assistant" | "system"; content: string; provider_id?: string | null; provider_kind?: "demo" | "in_house_model" | "external_llm" | null; is_trained_model?: boolean | null; created_at: string }
 export interface ConversationSummary { id: string; title: string; created_at: string; updated_at: string; message_count: number }
 export interface ConversationDetail extends ConversationSummary { messages: StoredMessage[] }
 export interface SendMessageResponse { conversation: ConversationSummary; user_message: StoredMessage; assistant_message: StoredMessage; provider: ProviderInfo }
