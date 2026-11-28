@@ -19,6 +19,9 @@ class Settings:
     max_messages: int = 40
     admin_token: str = ""
     database_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "claude-haiku-5-5"
+    llm_base_url: str = "https://api.anthropic.com"
     database_path: str = "services/api-gateway/data/ail.sqlite3"
 
 
@@ -32,5 +35,8 @@ def load_settings() -> Settings:
         inference_url=os.getenv("AIL_INFERENCE_URL", "").strip(),
         admin_token=os.getenv("AIL_ADMIN_TOKEN", "").strip(),
         database_url=os.getenv("AIL_DATABASE_URL", "").strip(),
+        llm_api_key=os.getenv("AIL_LLM_API_KEY", "").strip(),
+        llm_model=os.getenv("AIL_LLM_MODEL", "claude-haiku-5-5").strip(),
+        llm_base_url=os.getenv("AIL_LLM_BASE_URL", "https://api.anthropic.com").strip().rstrip("/"),
         database_path=os.getenv("AIL_DATABASE_PATH", "services/api-gateway/data/ail.sqlite3"),
     )
